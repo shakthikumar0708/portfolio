@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="siteguard-owner-key" content="SG-DEV-SHAKTHI-2026">
+    <meta name="siteguard-site-name" content="Shakthikumar Portfolio">
+    <meta name="siteguard-site-id" content="shakthi-portfolio">
+    <meta name="siteguard-stack" content="Static HTML / CSS / JS">
+    <meta name="siteguard-prod-route" content="https://shakthikumar.dev">
+    <meta name="siteguard-demo-url" content="https://demo.shakthikumar.dev">
+    <title>Shakthikumar S | Data Engineer & o9 Integration Consultant</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Three.js for 3D Background Canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090d16',
+                        slateDark: '#0f1626',
+                        cyanGlow: '#00f0ff',
+                        indigoGlow: '#6366f1',
+                        violetGlow: '#8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Base Styles */
+        body {
+            background-color: #090d16;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* 3D Canvas Container */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(15, 22, 38, 0.62);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 240, 255, 0.14);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease-out;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.45);
+            box-shadow: 0 12px 40px rgba(0, 240, 255, 0.12), 0 0 18px rgba(99, 102, 241, 0.15);
+        }
+
+        /* 3D Tilt Wrapper */
+        .tilt-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            will-change: transform;
+        }
+
+        .tilt-inner {
+            transform: translateZ(20px);
+        }
+
+        /* Glowing Text & Gradients */
+        .text-gradient {
+            background: linear-gradient(135deg, #00f0ff 0%, #6366f1 55%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glow-btn {
+            background: linear-gradient(135deg, #00f0ff, #6366f1);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 32px rgba(0, 240, 255, 0.6), 0 0 12px rgba(99, 102, 241, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* 3D Skill Pill */
+        .skill-pill {
+            background: rgba(15, 22, 38, 0.8);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.25s ease;
+        }
+        .skill-pill:hover {
+            border-color: #00f0ff;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 6px 18px rgba(0, 240, 255, 0.2);
+            color: #00f0ff;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Cursor */
+        .typing-cursor::after {
+            content: '|';
+            color: #00f0ff;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Timeline Line */
+        .timeline-line {
+            background: linear-gradient(to bottom, #00f0ff, #6366f1, rgba(99, 102, 241, 0.1));
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#00f0ff, #6366f1);
+            border-radius: 4px;
+        }
+
+        /* Toast Notification */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(100px);
+            opacity: 0;
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ATS-Friendly Print Styles for PDF Resume Export */
+        #print-resume {
+            display: none;
+        }
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            #print-resume, #print-resume * {
+                visibility: visible !important;
+            }
+            #print-resume {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                color: #111827 !important;
+                padding: 28px 36px;
+                font-family: 'Inter', Arial, sans-serif;
+                line-height: 1.45;
+            }
+            @page {
+                margin: 0.4in;
+                size: auto;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyanGlow/30 selection:text-white">
+
+    <!-- 3D Three.js Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Toast Notification (Replaces alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 glass-card px-5 py-3 rounded-xl border border-cyanGlow/50 flex items-center gap-3 text-sm font-medium text-white shadow-2xl pointer-events-none">
+        <i class="fa-solid fa-circle-check text-cyanGlow text-lg"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- Sticky Glassmorphic Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-40 border-b border-white/5 bg-obsidian/70 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyanGlow to-indigoGlow flex items-center justify-center font-display font-bold text-obsidian text-lg shadow-lg shadow-cyanGlow/20 group-hover:scale-105 transition">
+                        S
+                    </div>
+                    <span class="font-display font-bold text-lg tracking-tight text-white">
+                        Shakthi<span class="text-cyanGlow">.data</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-cyanGlow transition">About</a>
+                    <a href="#experience" class="hover:text-cyanGlow transition">Experience</a>
+                    <a href="#skills" class="hover:text-cyanGlow transition">Skills</a>
+                    <a href="#projects" class="hover:text-cyanGlow transition">Projects</a>
+                    <a href="#education" class="hover:text-cyanGlow transition">Education</a>
+                    <button onclick="openResumeModal()" class="px-4 py-2 rounded-lg bg-cyanGlow/15 border border-cyanGlow/50 text-cyanGlow hover:bg-cyanGlow hover:text-obsidian font-semibold transition flex items-center gap-2">
+                        <i class="fa-solid fa-download text-xs"></i>
+                        <span>Resume</span>
+                    </button>
+                    <a href="#contact" class="px-4 py-2 rounded-lg border border-white/20 text-white hover:border-cyanGlow/50 hover:text-cyanGlow transition">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-cyanGlow hover:bg-white/5 transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 border-b border-white/10 px-4 py-4 space-y-3">
+            <a href="#about" class="block py-2 text-slate-300 hover:text-cyanGlow mobile-link">About</a>
+            <a href="#experience" class="block py-2 text-slate-300 hover:text-cyanGlow mobile-link">Experience</a>
+            <a href="#skills" class="block py-2 text-slate-300 hover:text-cyanGlow mobile-link">Skills</a>
+            <a href="#projects" class="block py-2 text-slate-300 hover:text-cyanGlow mobile-link">Projects</a>
+            <a href="#education" class="block py-2 text-slate-300 hover:text-cyanGlow mobile-link">Education</a>
+            <button onclick="openResumeModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="w-full py-2.5 rounded-lg bg-cyanGlow/15 border border-cyanGlow/50 text-cyanGlow font-semibold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-download text-xs"></i>
+                <span>Download Resume</span>
+            </button>
+            <a href="#contact" class="block py-2 text-cyanGlow font-medium mobile-link">Contact Me</a>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- Live Status Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card border-cyanGlow/30 text-xs sm:text-sm font-mono text-cyanGlow">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyanGlow opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyanGlow"></span>
+                        </span>
+                        Available for Data Engineering Roles
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight tracking-tight text-white">
+                        Hi, I'm <span class="text-gradient">Shakthikumar S</span>
+                    </h1>
+
+                    <div class="text-xl sm:text-2xl md:text-3xl font-display font-medium text-slate-200 min-h-[2.5rem]">
+                        <span id="typing-text" class="typing-cursor"></span>
+                    </div>
+
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Building scalable ETL pipelines, PySpark &amp; SQL workflows, and enterprise supply chain integrations on the <span class="text-cyanGlow font-medium">o9 Solutions</span> platform.
+                        Currently driving data engineering initiatives with <span class="text-white font-medium">2 years of hands-on experience</span> at Radiant Global Technology (RGT).
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#projects" class="glow-btn px-7 py-3.5 rounded-xl font-semibold text-obsidian flex items-center gap-2">
+                            <span>Explore Projects</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <button onclick="openResumeModal()" class="px-7 py-3.5 rounded-xl font-semibold text-cyanGlow glass-card border-cyanGlow/45 hover:bg-cyanGlow/15 flex items-center gap-2 transition">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download Resume</span>
+                        </button>
+                        <a href="#contact" class="px-7 py-3.5 rounded-xl font-semibold text-white glass-card hover:bg-white/5 flex items-center gap-2">
+                            <i class="fa-regular fa-paper-plane text-cyanGlow"></i>
+                            <span>Contact Me</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Metadata -->
+                    <div class="flex flex-wrap items-center gap-6 pt-4 text-sm text-slate-400 font-mono">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-cyanGlow"></i>
+                            <span>Chennai, India</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-briefcase text-indigoGlow"></i>
+                            <span>2 Years Experience</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-database text-violetGlow"></i>
+                            <span>o9 INT 3.0 • PySpark • SQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right 3D Stats Card -->
+                <div class="lg:col-span-4">
+                    <div class="tilt-card glass-card rounded-2xl p-6 sm:p-8 space-y-6 border-cyanGlow/25">
+                        <div class="tilt-inner space-y-5">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <span class="font-mono text-xs uppercase tracking-widest text-cyanGlow">Pipeline Telemetry</span>
+                                <span class="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Active
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl bg-obsidian/60 border border-white/5">
+                                    <div class="text-2xl sm:text-3xl font-display font-bold text-white">2+</div>
+                                    <div class="text-xs text-slate-400 mt-1">Years Experience</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-obsidian/60 border border-white/5">
+                                    <div class="text-2xl sm:text-3xl font-display font-bold text-cyanGlow">3</div>
+                                    <div class="text-xs text-slate-400 mt-1">Enterprise o9 Projects</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-obsidian/60 border border-white/5">
+                                    <div class="text-2xl sm:text-3xl font-display font-bold text-indigoGlow">5+</div>
+                                    <div class="text-xs text-slate-400 mt-1">o9 Certifications</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-obsidian/60 border border-white/5">
+                                    <div class="text-2xl sm:text-3xl font-display font-bold text-violetGlow">100%</div>
+                                    <div class="text-xs text-slate-400 mt-1">Data Quality Focus</div>
+                                </div>
+                            </div>
+                            <div class="font-mono text-xs text-slate-400 bg-obsidian/70 rounded-lg p-3 border border-white/5">
+                                <div class="text-cyanGlow">$ projects --list</div>
+                                <div class="mt-1 text-slate-200">["Skechers", "CVI", "PMI"]</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="font-mono text-sm text-cyanGlow">01.</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">About Me</h2>
+                    <div class="h-px bg-gradient-to-r from-cyanGlow/50 to-transparent flex-1 max-w-xs"></div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mt-8">
+                    <div class="md:col-span-2 glass-card rounded-2xl p-6 sm:p-8 space-y-4 text-slate-300 leading-relaxed">
+                        <p>
+                            I am a results-driven <strong class="text-white">Data Engineer &amp; o9 Integration Consultant</strong> based in Chennai, India, with <strong class="text-cyanGlow">2 years of experience</strong> designing, optimizing, and maintaining high-throughput data integration pipelines for global enterprise supply chains.
+                        </p>
+                        <p>
+                            At <strong class="text-white">Radiant Global Technology (RGT)</strong>, I specialize in bridging raw enterprise data sources with the <strong class="text-indigoGlow">o9 Solutions (INT 3.0)</strong> platform using PySpark, SQL, Databricks, and SSIS. I have delivered mission-critical ETL workflows, automated data quality gates, and row-count audit frameworks for leading global brands including <strong class="text-cyanGlow">Skechers, CVI, and PMI</strong>.
+                        </p>
+                        <p>
+                            Beyond data engineering, I enjoy building full-stack web applications like <strong class="text-white">RetailOS</strong> (a multi-tenant POS &amp; billing system) and continuously expanding my cloud lakehouse architecture skills with Delta Lake and Azure Data Fundamentals.
+                        </p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <h3 class="font-display font-semibold text-lg text-white flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-cyanGlow"></i> Core Focus
+                            </h3>
+                            <ul class="space-y-3 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-cyanGlow mt-1"></i>
+                                    <span>Enterprise ETL/ELT &amp; o9 INT 3.0 Integrations</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-cyanGlow mt-1"></i>
+                                    <span>PySpark, Apache Spark &amp; SQL Optimization</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-cyanGlow mt-1"></i>
+                                    <span>Automated Data Validation &amp; Error Quarantine</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-cyanGlow mt-1"></i>
+                                    <span>Demand &amp; Supply Planning (DP / SP / MFP)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE SECTION -->
+        <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-3 mb-10">
+                    <span class="font-mono text-sm text-cyanGlow">02.</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Work Experience</h2>
+                    <div class="h-px bg-gradient-to-r from-cyanGlow/50 to-transparent flex-1 max-w-xs"></div>
+                </div>
+
+                <div class="relative pl-6 sm:pl-10">
+                    <!-- Glowing Timeline Bar -->
+                    <div class="timeline-line absolute left-2 sm:left-3.5 top-2 bottom-2 w-0.5 rounded-full"></div>
+
+                    <!-- RGT Experience Card -->
+                    <div class="relative">
+                        <!-- Node Dot -->
+                        <div class="absolute -left-[22px] sm:-left-[34px] top-6 w-4 h-4 rounded-full bg-cyanGlow shadow-[0_0_16px_#00f0ff] border-2 border-obsidian"></div>
+
+                        <div class="tilt-card glass-card rounded-2xl p-6 sm:p-8 border-cyanGlow/25">
+                            <div class="tilt-inner">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-white/10 pb-5">
+                                    <div>
+                                        <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+                                            Radiant Global Technology (RGT)
+                                        </h3>
+                                        <p class="text-cyanGlow font-medium text-sm sm:text-base mt-0.5">
+                                            Application Engineer / Data Engineer (o9 Integration Consultant)
+                                        </p>
+                                    </div>
+                                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigoGlow/15 border border-indigoGlow/40 text-indigo-300 font-mono text-xs sm:text-sm w-fit">
+                                        <i class="fa-regular fa-calendar"></i> July 2026 – Present
+                                    </span>
+                                </div>
+
+                                <!-- Enterprise Projects Grid -->
+                                <h4 class="font-mono text-xs uppercase tracking-widest text-slate-400 mb-4">Key Enterprise o9 Projects</h4>
+                                <div class="grid md:grid-cols-3 gap-5">
+                                    <!-- Skechers -->
+                                    <div class="p-5 rounded-xl bg-obsidian/70 border border-cyanGlow/20 hover:border-cyanGlow/60 transition">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="font-display font-bold text-lg text-white">Skechers</span>
+                                            <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow">o9 Project</span>
+                                        </div>
+                                        <p class="text-xs font-mono text-cyanGlow/90 mb-2">Custom Pipeline Building &amp; Testing</p>
+                                        <ul class="text-sm text-slate-300 leading-relaxed space-y-1.5 list-disc pl-4">
+                                            <li>Built custom ETL data pipelines on <strong class="text-white">o9 INT 3.0 / PySpark</strong> tailored to project requirements.</li>
+                                            <li>Performed end-to-end testing, schema validation, row-count audit verification, and edge-case debugging before production deployment.</li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- CVI -->
+                                    <div class="p-5 rounded-xl bg-obsidian/70 border border-indigoGlow/25 hover:border-indigoGlow/70 transition">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="font-display font-bold text-lg text-white">CVI</span>
+                                            <span class="text-xs font-mono px-2 py-0.5 rounded bg-indigoGlow/20 text-indigo-300">o9 Project</span>
+                                        </div>
+                                        <p class="text-xs font-mono text-indigo-300 mb-2">Micro Works, Batch Monitoring &amp; Pipeline Build</p>
+                                        <ul class="text-sm text-slate-300 leading-relaxed space-y-1.5 list-disc pl-4">
+                                            <li>Executed micro works, iterative enhancements, and configuration updates across existing <strong class="text-white">o9 workflows</strong>.</li>
+                                            <li>Handled daily <strong class="text-white">batch monitoring</strong>, failure triage, and pipeline build tasks to keep scheduled data runs healthy.</li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- PMI -->
+                                    <div class="p-5 rounded-xl bg-obsidian/70 border border-violetGlow/25 hover:border-violetGlow/70 transition">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="font-display font-bold text-lg text-white">PMI</span>
+                                            <span class="text-xs font-mono px-2 py-0.5 rounded bg-violetGlow/20 text-violet-300">o9 Project</span>
+                                        </div>
+                                        <p class="text-xs font-mono text-violet-300 mb-2">EKG, Pipeline Build &amp; Custom Code/Logic Build</p>
+                                        <ul class="text-sm text-slate-300 leading-relaxed space-y-1.5 list-disc pl-4">
+                                            <li>Worked on <strong class="text-white">EKG</strong> (Enterprise Knowledge Graph) schema and error-tracking workflows (<span class="font-mono text-xs text-violet-200">in_error_info</span>, <span class="font-mono text-xs text-violet-200">odm_error_info</span>, <span class="font-mono text-xs text-violet-200">lsu_error_info</span> &amp; batch summary pipelines).</li>
+                                            <li>Built end-to-end pipelines and custom <strong class="text-white">PySpark/Python</strong> code and business logic for transformations, validation rules, error consolidation, and automated reporting.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Highlights -->
+                                <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-2.5">
+                                    <span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-white/5 text-slate-200 border border-white/10">Demand &amp; Supply Planning Integration</span>
+                                    <span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-white/5 text-slate-200 border border-white/10">SP / DP / MFP Workflows</span>
+                                    <span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-white/5 text-slate-200 border border-white/10">Data Quality Gates</span>
+                                    <span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-white/5 text-slate-200 border border-white/10">Automated Error Quarantine</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-3 mb-10">
+                    <span class="font-mono text-sm text-cyanGlow">03.</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Core Tech Stack</h2>
+                    <div class="h-px bg-gradient-to-r from-cyanGlow/50 to-transparent flex-1 max-w-xs"></div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Data Engineering -->
+                    <div class="glass-card rounded-2xl p-6 space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-cyanGlow/15 text-cyanGlow flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Data Engineering</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Python</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">PySpark</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Apache Spark</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">SQL</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Pandas</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">ETL / ELT</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">SSIS (COZYROC)</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Data Validation</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Audit Logging</span>
+                        </div>
+                    </div>
+
+                    <!-- Enterprise & Cloud -->
+                    <div class="glass-card rounded-2xl p-6 space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigoGlow/15 text-indigo-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-cloud"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Enterprise &amp; Cloud</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">o9 Solutions (INT 3.0)</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Databricks</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Delta Lake</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">AWS S3</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Azure Data (DP-900)</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">IBP / DP / SP</span>
+                        </div>
+                    </div>
+
+                    <!-- Web & Other -->
+                    <div class="glass-card rounded-2xl p-6 space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-violetGlow/15 text-violet-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Web &amp; Other</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Django</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">HTML5 / CSS3</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">JavaScript (ES6+)</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Full Stack Dev</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">RetailOS (POS)</span>
+                            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200">Git &amp; YAML</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-sm text-cyanGlow">04.</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Featured Projects</h2>
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" id="project-filters">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-mono bg-cyanGlow text-obsidian font-semibold transition">All</button>
+                        <button data-filter="data" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono glass-card text-slate-300 hover:text-cyanGlow transition">Data Engineering</button>
+                        <button data-filter="fullstack" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono glass-card text-slate-300 hover:text-cyanGlow transition">Full Stack</button>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6" id="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card tilt-card glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between" data-category="data">
+                        <div class="tilt-inner space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-cyanGlow/15 text-cyanGlow font-mono text-xs">Data Engineering</span>
+                                <i class="fa-solid fa-diagram-project text-cyanGlow/70 text-xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+                                Enterprise Retail Supply Chain ETL (Skechers / CVI / PMI)
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Custom pipeline building &amp; testing for <strong class="text-white">Skechers</strong>, micro works, batch monitoring &amp; pipeline builds for <strong class="text-white">CVI</strong>, and <strong class="text-white">EKG</strong> error-tracking workflows, pipeline builds &amp; custom PySpark/Python logic for <strong class="text-white">PMI</strong> on o9 INT 3.0.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-cyanGlow border border-white/10">o9 INT 3.0</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-indigo-300 border border-white/10">PySpark</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-violet-300 border border-white/10">EKG</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-slate-300 border border-white/10">SQL</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-slate-300 border border-white/10">Batch Monitoring</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('etl')" class="mt-6 text-sm font-mono text-cyanGlow hover:underline flex items-center gap-2 w-fit">
+                            <span>View Architecture Details</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card tilt-card glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between" data-category="fullstack">
+                        <div class="tilt-inner space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-violetGlow/20 text-violet-300 font-mono text-xs">Full Stack</span>
+                                <i class="fa-solid fa-store text-violet-400/80 text-xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+                                RetailOS (Multi-Tenant POS &amp; Billing App)
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Full-stack responsive retail point-of-sale and billing web application featuring Master Main, Main, and Branch hierarchies, offline local storage sync, barcode scanning, and customer loyalty tracking.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-violet-300 border border-white/10">JavaScript</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-slate-300 border border-white/10">Offline Sync</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-slate-300 border border-white/10">Barcode API</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-slate-300 border border-white/10">Multi-Tenant</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('retailos')" class="mt-6 text-sm font-mono text-cyanGlow hover:underline flex items-center gap-2 w-fit">
+                            <span>View Project Details</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card tilt-card glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between" data-category="data">
+                        <div class="tilt-inner space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-cyanGlow/15 text-cyanGlow font-mono text-xs">Data Engineering</span>
+                                <i class="fa-solid fa-database text-cyanGlow/70 text-xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+                                S&amp;OP Demand-Forecasting Lakehouse
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                End-to-end data engineering portfolio project using PySpark, SQL, and Delta Lake with YAML configs, Delta MERGE, quarantine logging, and WMAPE/Bias forecast accuracy metrics.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-cyanGlow border border-white/10">Delta Lake</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-indigo-300 border border-white/10">PySpark</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-slate-300 border border-white/10">YAML</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-slate-300 border border-white/10">WMAPE / Bias</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('lakehouse')" class="mt-6 text-sm font-mono text-cyanGlow hover:underline flex items-center gap-2 w-fit">
+                            <span>View Architecture Details</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card tilt-card glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between" data-category="fullstack">
+                        <div class="tilt-inner space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-violetGlow/20 text-violet-300 font-mono text-xs">Full Stack</span>
+                                <i class="fa-solid fa-laptop-code text-violet-400/80 text-xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+                                Early Web Foundations (Django &amp; UI)
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Collection of foundational full-stack projects including a Django-based To-Do List application with CRUD operations and a modern, responsive Coffee Shop Landing Page.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-violet-300 border border-white/10">Django</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-slate-300 border border-white/10">Python</span>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded bg-obsidian/80 text-slate-300 border border-white/10">HTML / CSS</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('web')" class="mt-6 text-sm font-mono text-cyanGlow hover:underline flex items-center gap-2 w-fit">
+                            <span>View Details</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION & CERTIFICATIONS SECTION -->
+        <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-3 mb-10">
+                    <span class="font-mono text-sm text-cyanGlow">05.</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Education &amp; Certifications</h2>
+                    <div class="h-px bg-gradient-to-r from-cyanGlow/50 to-transparent flex-1 max-w-xs"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <!-- Education -->
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <div class="w-11 h-11 rounded-xl bg-cyanGlow/15 text-cyanGlow flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">B.E. in Computer Science Engineering</h3>
+                        <p class="text-cyanGlow font-medium text-sm">Sri Sairam Institute of Technology</p>
+                        <p class="font-mono text-xs text-slate-400">Graduated: 2024 • Chennai, India</p>
+                    </div>
+
+                    <!-- o9 Academy Certifications -->
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigoGlow/20 text-indigo-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">o9 Academy Certifications</h3>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-indigo-400 text-xs"></i> Supply Chain Management</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-indigo-400 text-xs"></i> Demand Planning</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-indigo-400 text-xs"></i> Supply Planning</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-indigo-400 text-xs"></i> Technical Configuration</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-indigo-400 text-xs"></i> Integrated Business Planning (IBP)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Specialized Training -->
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <div class="w-11 h-11 rounded-xl bg-violetGlow/20 text-violet-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Specialized Training</h3>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-angle-right text-violet-400 mt-1"></i>
+                                <span><strong class="text-white">Python Core &amp; Full Stack Development</strong> — Greens Technology, Chennai</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-angle-right text-violet-400 mt-1"></i>
+                                <span><strong class="text-white">SQL Certification</strong> — Simplilearn</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-angle-right text-violet-400 mt-1"></i>
+                                <span><strong class="text-white">Azure Data Fundamentals</strong> — DP-900 Preparation</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-3 mb-10">
+                    <span class="font-mono text-sm text-cyanGlow">06.</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Get In Touch</h2>
+                    <div class="h-px bg-gradient-to-r from-cyanGlow/50 to-transparent flex-1 max-w-xs"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Direct Contact Info -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <p class="text-slate-300 leading-relaxed">
+                            I'm currently open to exciting Data Engineering, PySpark, SQL, and o9 Integration Consultant opportunities. Feel free to reach out directly or send a message!
+                        </p>
+
+                        <!-- Email Copy Card -->
+                        <div class="glass-card rounded-xl p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-lg bg-cyanGlow/15 text-cyanGlow flex items-center justify-center shrink-0">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                                <div class="truncate">
+                                    <div class="text-xs font-mono text-slate-400">Email</div>
+                                    <div class="text-sm font-medium text-white truncate">shakthikumar0708@gmail.com</div>
+                                </div>
+                            </div>
+                            <button onclick="copyText('shakthikumar0708@gmail.com', 'Email copied to clipboard!')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyanGlow/20 text-cyanGlow text-xs font-mono transition shrink-0">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+
+                        <!-- Phone Copy Card -->
+                        <div class="glass-card rounded-xl p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-indigoGlow/20 text-indigo-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-mono text-slate-400">Phone</div>
+                                    <div class="text-sm font-medium text-white">+91 8220091287</div>
+                                </div>
+                            </div>
+                            <button onclick="copyText('+91 8220091287', 'Phone number copied!')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyanGlow/20 text-cyanGlow text-xs font-mono transition shrink-0">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+
+                        <!-- Location Card -->
+                        <div class="glass-card rounded-xl p-4 flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-lg bg-violetGlow/20 text-violet-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-mono text-slate-400">Location</div>
+                                <div class="text-sm font-medium text-white">Chennai, Tamil Nadu, India</div>
+                            </div>
+                        </div>
+
+                        <!-- Download Resume Card -->
+                        <button onclick="openResumeModal()" class="w-full glow-btn rounded-xl p-4 font-semibold text-obsidian flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-file-arrow-down text-lg"></i>
+                            <span>Download Resume (PDF / HTML / TXT)</span>
+                        </button>
+                    </div>
+
+                    <!-- Contact Form UI -->
+                    <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8">
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1.5">Your Name</label>
+                                    <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyanGlow outline-none text-white text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1.5">Your Email</label>
+                                    <input type="email" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyanGlow outline-none text-white text-sm transition">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1.5">Subject</label>
+                                <input type="text" required placeholder="Data Engineering Opportunity" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyanGlow outline-none text-white text-sm transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1.5">Message</label>
+                                <textarea rows="4" required placeholder="Hi Shakthikumar, I'd love to connect about..." class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyanGlow outline-none text-white text-sm transition resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="glow-btn w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-obsidian flex items-center justify-center gap-2">
+                                <span>Send Message</span>
+                                <i class="fa-regular fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Details Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md">
+        <div class="glass-card rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-cyanGlow/40 relative">
+            <button onclick="closeModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- Resume Preview & Download Modal -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/85 backdrop-blur-md">
+        <div class="glass-card rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col border border-cyanGlow/40 overflow-hidden">
+            <!-- Modal Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-white/10 bg-obsidian/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-cyanGlow/15 text-cyanGlow flex items-center justify-center">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white">Resume Preview</h3>
+                        <p class="text-xs font-mono text-slate-400">ATS-Friendly Format • Updated 2026</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="printResumePDF()" class="glow-btn px-4 py-2 rounded-lg text-xs font-semibold text-obsidian flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>Download PDF / Print</span>
+                    </button>
+                    <button onclick="downloadResumeHTML()" class="px-3.5 py-2 rounded-lg bg-indigoGlow/20 border border-indigoGlow/50 text-indigo-200 hover:bg-indigoGlow/35 text-xs font-mono flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-code"></i>
+                        <span>HTML</span>
+                    </button>
+                    <button onclick="downloadResumeTXT()" class="px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-slate-200 hover:border-cyanGlow/50 hover:text-cyanGlow text-xs font-mono flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>.TXT</span>
+                    </button>
+                    <button onclick="closeResumeModal()" aria-label="Close resume modal" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable ATS Resume Paper Preview -->
+            <div class="overflow-y-auto p-4 sm:p-6 bg-slateDark/90">
+                <div class="bg-white text-gray-900 rounded-xl p-6 sm:p-8 shadow-2xl max-w-3xl mx-auto text-sm leading-relaxed space-y-5">
+                    <!-- Header -->
+                    <div class="border-b-2 border-gray-800 pb-4 text-center">
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">SHAKTHIKUMAR S</h2>
+                        <p class="text-sm font-semibold text-indigo-700 mt-1">Data Engineer / Application Engineer (2 Years Experience)</p>
+                        <p class="text-xs text-gray-600 mt-1.5">
+                            Chennai, Tamil Nadu, India &nbsp;|&nbsp; shakthikumar0708@gmail.com &nbsp;|&nbsp; +91 8220091287
+                        </p>
+                    </div>
+
+                    <!-- Summary -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">Professional Summary</h4>
+                        <p class="text-gray-700 text-xs sm:text-sm">
+                            Data Engineer &amp; Integration Consultant with ~2 years of experience building, optimizing, and debugging large-scale ETL pipelines, schema mappings, and validation workflows on o9 Solutions (o9 INT 3.0), PySpark, SQL, Databricks, AWS S3, and SSIS for global retail and supply chain planning projects.
+                        </p>
+                    </div>
+
+                    <!-- Experience -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">Professional Experience</h4>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+                            <span class="font-bold text-gray-900">Application Engineer / Data Engineer (Integration Consultant)</span>
+                            <span class="text-xs font-semibold text-gray-600">July 2026 – Present</span>
+                        </div>
+                        <p class="text-xs font-medium text-indigo-700 mb-2">Radiant Global Technology (RGT), Chennai</p>
+                        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-gray-700">
+                            <li><strong>Skechers (Custom Pipeline Building &amp; Testing):</strong> Built custom ETL data pipelines on o9 INT 3.0 / PySpark tailored to project requirements; performed end-to-end testing, schema validation, row-count audit verification, and edge-case debugging before production deployment.</li>
+                            <li><strong>CVI (Micro Works, Batch Monitoring &amp; Pipeline Build):</strong> Executed micro works, iterative enhancements, and configuration updates across existing o9 workflows; handled daily batch monitoring, failure triage, and pipeline build tasks to keep scheduled data runs healthy.</li>
+                            <li><strong>PMI (EKG, Pipeline Build &amp; Custom Code/Logic Build):</strong> Worked on EKG (Enterprise Knowledge Graph) schema and error-tracking workflows (in_error_info, odm_error_info, lsu_error_info &amp; batch summary pipelines); built end-to-end data pipelines and custom PySpark/Python code and business logic for transformations, validation rules, error consolidation, and automated reporting.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Skills -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">Technical Skills</h4>
+                        <p class="text-xs sm:text-sm text-gray-700">
+                            Python, PySpark, SQL, SSIS (COZYROC SSIS+), o9 INT 3.0, Databricks, Delta Lake, AWS S3, Pandas, Django, HTML/CSS/JS, 7-Zip, PowerShell.
+                        </p>
+                    </div>
+
+                    <!-- Projects -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">Key Projects</h4>
+                        <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-700">
+                            <li><strong>Enterprise o9 Retail &amp; Supply Chain ETL (Skechers, CVI, PMI):</strong> End-to-end integration pipelines, validation gates, and batch audit logging on o9 INT 3.0.</li>
+                            <li><strong>RetailOS:</strong> Multi-tenant POS &amp; billing web app with offline sync and barcode scanning.</li>
+                            <li><strong>End-to-End S&amp;OP Demand Forecasting Lakehouse:</strong> PySpark, SQL, and Delta Lake blueprint with YAML configs, Delta MERGE, quarantine logging, and WMAPE/Bias metrics.</li>
+                            <li><strong>Coffee Shop Landing Page &amp; Django To-Do App:</strong> Foundational responsive UI and full-stack CRUD web applications.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Education -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">Education</h4>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm">
+                            <span class="font-bold text-gray-900">B.E. in Computer Science Engineering — Sri Sairam Institute of Technology</span>
+                            <span class="text-xs font-semibold text-gray-600">2024</span>
+                        </div>
+                    </div>
+
+                    <!-- Certifications & Training -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">Certifications &amp; Training</h4>
+                        <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-700">
+                            <li><strong>o9 Academy:</strong> Supply Chain Management, Demand Planning, Supply Planning, Technical Configuration, IBP.</li>
+                            <li><strong>Python Core &amp; Full Stack Development:</strong> Greens Technology, Chennai.</li>
+                            <li><strong>SQL Certification:</strong> Simplilearn &nbsp;|&nbsp; <strong>Azure Data Fundamentals:</strong> DP-900 Prep.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dedicated Clean Print Container (Used by window.print() for PDF Export) -->
+    <div id="print-resume">
+        <div style="border-bottom: 2px solid #111827; padding-bottom: 12px; text-align: center; margin-bottom: 16px;">
+            <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.5px;">SHAKTHIKUMAR S</h1>
+            <p style="margin: 4px 0; font-size: 13px; font-weight: 600; color: #3730a3;">Data Engineer / Application Engineer (2 Years Experience)</p>
+            <p style="margin: 2px 0; font-size: 11px; color: #4b5563;">Chennai, Tamil Nadu, India | shakthikumar0708@gmail.com | +91 8220091287</p>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+            <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #d1d5db; padding-bottom: 3px; margin: 0 0 6px 0;">Professional Summary</h2>
+            <p style="font-size: 11.5px; color: #1f2937; margin: 0;">Data Engineer &amp; Integration Consultant with ~2 years of experience building, optimizing, and debugging large-scale ETL pipelines, schema mappings, and validation workflows on o9 Solutions (o9 INT 3.0), PySpark, SQL, Databricks, AWS S3, and SSIS for global retail and supply chain planning projects.</p>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+            <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #d1d5db; padding-bottom: 3px; margin: 0 0 6px 0;">Professional Experience</h2>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700;">
+                <span>Application Engineer / Data Engineer (Integration Consultant)</span>
+                <span style="font-weight: 600; color: #4b5563;">July 2026 – Present</span>
+            </div>
+            <p style="font-size: 11px; font-weight: 600; color: #3730a3; margin: 2px 0 6px 0;">Radiant Global Technology (RGT), Chennai</p>
+            <ul style="margin: 0; padding-left: 18px; font-size: 11.5px; color: #1f2937;">
+                <li style="margin-bottom: 4px;"><strong>Skechers (Custom Pipeline Building &amp; Testing):</strong> Built custom ETL data pipelines on o9 INT 3.0 / PySpark tailored to project requirements; performed end-to-end testing, schema validation, row-count audit verification, and edge-case debugging before production deployment.</li>
+                <li style="margin-bottom: 4px;"><strong>CVI (Micro Works, Batch Monitoring &amp; Pipeline Build):</strong> Executed micro works, iterative enhancements, and configuration updates across existing o9 workflows; handled daily batch monitoring, failure triage, and pipeline build tasks to keep scheduled data runs healthy.</li>
+                <li><strong>PMI (EKG, Pipeline Build &amp; Custom Code/Logic Build):</strong> Worked on EKG (Enterprise Knowledge Graph) schema and error-tracking workflows (in_error_info, odm_error_info, lsu_error_info &amp; batch summary pipelines); built end-to-end data pipelines and custom PySpark/Python code and business logic for transformations, validation rules, error consolidation, and automated reporting.</li>
+            </ul>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+            <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #d1d5db; padding-bottom: 3px; margin: 0 0 6px 0;">Technical Skills</h2>
+            <p style="font-size: 11.5px; color: #1f2937; margin: 0;">Python, PySpark, SQL, SSIS (COZYROC SSIS+), o9 INT 3.0, Databricks, Delta Lake, AWS S3, Pandas, Django, HTML/CSS/JS, 7-Zip, PowerShell.</p>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+            <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #d1d5db; padding-bottom: 3px; margin: 0 0 6px 0;">Key Projects</h2>
+            <ul style="margin: 0; padding-left: 18px; font-size: 11.5px; color: #1f2937;">
+                <li style="margin-bottom: 3px;"><strong>Enterprise o9 Retail &amp; Supply Chain ETL (Skechers, CVI, PMI):</strong> End-to-end integration pipelines, validation gates, and batch audit logging on o9 INT 3.0.</li>
+                <li style="margin-bottom: 3px;"><strong>RetailOS:</strong> Multi-tenant POS &amp; billing web app with offline sync and barcode scanning.</li>
+                <li style="margin-bottom: 3px;"><strong>End-to-End S&amp;OP Demand Forecasting Lakehouse:</strong> PySpark, SQL, and Delta Lake blueprint with YAML configs, Delta MERGE, quarantine logging, and WMAPE/Bias metrics.</li>
+                <li><strong>Coffee Shop Landing Page &amp; Django To-Do App:</strong> Foundational responsive UI and full-stack CRUD web applications.</li>
+            </ul>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+            <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #d1d5db; padding-bottom: 3px; margin: 0 0 6px 0;">Education</h2>
+            <div style="display: flex; justify-content: space-between; font-size: 11.5px;">
+                <span><strong>B.E. in Computer Science Engineering</strong> — Sri Sairam Institute of Technology</span>
+                <span style="font-weight: 600; color: #4b5563;">2024</span>
+            </div>
+        </div>
+
+        <div>
+            <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #d1d5db; padding-bottom: 3px; margin: 0 0 6px 0;">Certifications &amp; Training</h2>
+            <ul style="margin: 0; padding-left: 18px; font-size: 11.5px; color: #1f2937;">
+                <li style="margin-bottom: 3px;"><strong>o9 Academy:</strong> Supply Chain Management, Demand Planning, Supply Planning, Technical Configuration, IBP.</li>
+                <li style="margin-bottom: 3px;"><strong>Python Core &amp; Full Stack Development:</strong> Greens Technology, Chennai.</li>
+                <li><strong>SQL Certification:</strong> Simplilearn | <strong>Azure Data Fundamentals:</strong> DP-900 Prep.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Clean Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-obsidian/80 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+            <div>&copy; 2026 Shakthikumar S. All rights reserved.</div>
+            <div class="flex items-center gap-4">
+                <a href="#hero" class="hover:text-cyanGlow transition">Back to Top</a>
+                <a href="#projects" class="hover:text-cyanGlow transition">Projects</a>
+                <a href="#contact" class="hover:text-cyanGlow transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* -------------------------------------------------------
+         * 1. THREE.JS 3D INTERACTIVE ETL NODE NETWORK BACKGROUND
+         * ------------------------------------------------------- */
+        let scene, camera, renderer, particles, lineMesh;
+        const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+
+        function initThreeJS() {
+            const canvas = document.getElementById('bg-canvas');
+            scene = new THREE.Scene();
+
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
+            camera.position.z = 260;
+
+            renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Create Floating 3D Data Nodes
+            const nodeCount = 75;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(nodeCount * 3);
+            const velocities = [];
+
+            for (let i = 0; i < nodeCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 420;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 280;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 220;
+
+                velocities.push({
+                    x: (Math.random() - 0.5) * 0.22,
+                    y: (Math.random() - 0.5) * 0.22,
+                    z: (Math.random() - 0.5) * 0.15
+                });
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            const particleMaterial = new THREE.PointsMaterial({
+                color: 0x00f0ff,
+                size: 3.2,
+                transparent: true,
+                opacity: 0.85
+            });
+
+            particles = new THREE.Points(geometry, particleMaterial);
+            particles.userData.velocities = velocities;
+            scene.add(particles);
+
+            // Dynamic Connecting Lines (ETL Edges)
+            const lineMaterial = new THREE.LineBasicMaterial({
+                color: 0x6366f1,
+                transparent: true,
+                opacity: 0.22
+            });
+            lineMesh = new THREE.LineSegments(new THREE.BufferGeometry(), lineMaterial);
+            scene.add(lineMesh);
+
+            // Subtle rotating wireframe octahedron representing a central data lake
+            const coreGeo = new THREE.OctahedronGeometry(48, 1);
+            const coreMat = new THREE.MeshBasicMaterial({
+                color: 0x00f0ff,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.07
+            });
+            const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+            scene.add(coreMesh);
+            particles.userData.coreMesh = coreMesh;
+
+            // Mouse parallax listener
+            window.addEventListener('mousemove', (e) => {
+                mouse.targetX = (e.clientX / window.innerWidth - 0.5) * 45;
+                mouse.targetY = (e.clientY / window.innerHeight - 0.5) * 35;
+            });
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        function animateThreeJS() {
+            requestAnimationFrame(animateThreeJS);
+
+            // Smooth camera parallax
+            mouse.x += (mouse.targetX - mouse.x) * 0.04;
+            mouse.y += (mouse.targetY - mouse.y) * 0.04;
+            camera.position.x = mouse.x;
+            camera.position.y = -mouse.y + window.scrollY * -0.025;
+            camera.lookAt(scene.position);
+
+            // Update node positions
+            const positions = particles.geometry.attributes.position.array;
+            const vels = particles.userData.velocities;
+            const count = vels.length;
+
+            for (let i = 0; i < count; i++) {
+                positions[i * 3] += vels[i].x;
+                positions[i * 3 + 1] += vels[i].y;
+                positions[i * 3 + 2] += vels[i].z;
+
+                if (Math.abs(positions[i * 3]) > 210) vels[i].x *= -1;
+                if (Math.abs(positions[i * 3 + 1]) > 140) vels[i].y *= -1;
+                if (Math.abs(positions[i * 3 + 2]) > 110) vels[i].z *= -1;
+            }
+            particles.geometry.attributes.position.needsUpdate = true;
+
+            // Connect nearby nodes
+            const linePositions = [];
+            const maxDist = 75;
+            for (let i = 0; i < count; i++) {
+                for (let j = i + 1; j < count; j++) {
+                    const dx = positions[i * 3] - positions[j * 3];
+                    const dy = positions[i * 3 + 1] - positions[j * 3 + 1];
+                    const dz = positions[i * 3 + 2] - positions[j * 3 + 2];
+                    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                    if (dist < maxDist) {
+                        linePositions.push(
+                            positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2],
+                            positions[j * 3], positions[j * 3 + 1], positions[j * 3 + 2]
+                        );
+                    }
+                }
+            }
+            lineMesh.geometry.dispose();
+            lineMesh.geometry = new THREE.BufferGeometry();
+            lineMesh.geometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+
+            // Rotate central wireframe
+            if (particles.userData.coreMesh) {
+                particles.userData.coreMesh.rotation.y += 0.0025;
+                particles.userData.coreMesh.rotation.x += 0.0012;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        /* -------------------------------------------------------
+         * 2. TYPING EFFECT
+         * ------------------------------------------------------- */
+        const roles = [
+            "Data Engineer",
+            "o9 Integration Consultant",
+            "PySpark & SQL Developer",
+            "ETL Pipeline Architect"
+        ];
+        let roleIndex = 0, charIndex = 0, isDeleting = false;
+
+        function typeEffect() {
+            const current = roles[roleIndex];
+            const el = document.getElementById('typing-text');
+            if (!el) return;
+
+            if (isDeleting) {
+                el.textContent = current.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                el.textContent = current.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 45 : 85;
+            if (!isDeleting && charIndex === current.length) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+            setTimeout(typeEffect, speed);
+        }
+
+        /* -------------------------------------------------------
+         * 3. 3D PERSPECTIVE TILT EFFECT FOR CARDS
+         * ------------------------------------------------------- */
+        function initTiltCards() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -6;
+                    const rotateY = ((x - centerX) / centerX) * 6;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+        }
+
+        /* -------------------------------------------------------
+         * 4. PROJECT CATEGORY FILTERS & MODAL
+         * ------------------------------------------------------- */
+        const modalData = {
+            etl: {
+                tag: 'Data Engineering • RGT (July 2026 – Present)',
+                title: 'Enterprise Retail Supply Chain ETL (Skechers / CVI / PMI)',
+                desc: 'Architected, built, tested, and monitored enterprise ETL and EKG data workflows powering global supply chain planning on o9 INT 3.0.',
+                points: [
+                    'Skechers — Custom Pipeline Building & Testing: Built custom ETL data pipelines on o9 INT 3.0 / PySpark tailored to project requirements; performed end-to-end testing, schema validation, row-count audit verification, and edge-case debugging before production deployment.',
+                    'CVI — Micro Works, Batch Monitoring & Pipeline Build: Executed micro works, iterative enhancements, and configuration updates across existing o9 workflows; handled daily batch monitoring, failure triage, and pipeline build tasks to keep scheduled data runs healthy.',
+                    'PMI — EKG, Pipeline Build & Custom Code/Logic Build: Worked on EKG (Enterprise Knowledge Graph) schema and error-tracking workflows (in_error_info, odm_error_info, lsu_error_info & batch summary pipelines); built end-to-end data pipelines and custom PySpark/Python code and business logic for transformations, validation rules, error consolidation, and automated reporting.'
+                ]
+            },
+            retailos: {
+                tag: 'Full Stack Application',
+                title: 'RetailOS — Multi-Tenant POS & Billing App',
+                desc: 'A responsive retail point-of-sale web application designed to streamline billing across multi-store hierarchies.',
+                points: [
+                    'Supports Master Main, Main, and Branch tenant hierarchies.',
+                    'Offline-first local storage synchronization for uninterrupted billing.',
+                    'Built-in barcode scanning support and customer loyalty point tracking.',
+                    'Clean, mobile-ready UI optimized for fast checkout operations.'
+                ]
+            },
+            lakehouse: {
+                tag: 'Data Engineering • Portfolio',
+                title: 'S&OP Demand-Forecasting Lakehouse',
+                desc: 'End-to-end modern lakehouse pipeline demonstrating production-grade data engineering patterns.',
+                points: [
+                    'Config-driven ingestion powered by YAML metadata files.',
+                    'Idempotent Delta Lake MERGE operations and ACID compliance.',
+                    'Automated quarantine tables capturing malformed or rejected records.',
+                    'Computed WMAPE and Bias forecast accuracy KPIs via Spark SQL.'
+                ]
+            },
+            web: {
+                tag: 'Full Stack Foundations',
+                title: 'Early Web Foundations (Django & UI)',
+                desc: 'Foundational projects built during early development and Full Stack training.',
+                points: [
+                    'Django-based To-Do List application with complete CRUD functionality and database persistence.',
+                    'Responsive Coffee Shop Landing Page showcasing modern CSS layouts and visual hierarchy.'
+                ]
+            }
+        };
+
+        function openModal(key) {
+            const data = modalData[key];
+            if (!data) return;
+            const listHtml = data.points.map(p => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-cyanGlow mt-1"></i><span>${p}</span></li>`).join('');
+            document.getElementById('modal-content').innerHTML = `
+                <span class="inline-block px-3 py-1 rounded-full bg-cyanGlow/15 text-cyanGlow font-mono text-xs">${data.tag}</span>
+                <h3 class="font-display font-bold text-2xl text-white">${data.title}</h3>
+                <p class="text-slate-300 text-sm leading-relaxed">${data.desc}</p>
+                <ul class="space-y-2.5 text-sm text-slate-200 pt-2 border-t border-white/10">${listHtml}</ul>
+            `;
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function initFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.project-card');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-cyanGlow', 'text-obsidian', 'font-semibold');
+                        b.classList.add('glass-card', 'text-slate-300');
+                    });
+                    btn.classList.add('bg-cyanGlow', 'text-obsidian', 'font-semibold');
+                    btn.classList.remove('glass-card', 'text-slate-300');
+
+                    cards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        /* -------------------------------------------------------
+         * 5. COPY TO CLIPBOARD & TOAST
+         * ------------------------------------------------------- */
+        function copyText(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast(message);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        /* -------------------------------------------------------
+         * 6. SCROLL REVEAL & MOBILE MENU
+         * ------------------------------------------------------- */
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Message sent! Thank you for reaching out.');
+            e.target.reset();
+        });
+
+        // Close modal on backdrop click
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeModal();
+        });
+
+        /* -------------------------------------------------------
+         * 7. RESUME MODAL & OFFLINE DOWNLOAD UTILITIES (PDF/HTML/TXT)
+         * ------------------------------------------------------- */
+        function openResumeModal() {
+            const modal = document.getElementById('resume-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResumeModal() {
+            const modal = document.getElementById('resume-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function printResumePDF() {
+            showToast('Opening PDF / Print dialog...');
+            setTimeout(() => window.print(), 200);
+        }
+
+        function triggerFileDownload(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadResumeHTML() {
+            const resumeInner = document.getElementById('print-resume').innerHTML;
+            const fullHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shakthikumar_S_Data_Engineer_Resume</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; color: #111827; max-width: 820px; margin: 28px auto; padding: 0 24px; line-height: 1.5; }
+  @media print { body { margin: 0; } }
+</style>
+</head>
+<body>${resumeInner}</body>
+</html>`;
+            triggerFileDownload(fullHtml, 'Shakthikumar_S_Data_Engineer_Resume.html', 'text/html');
+            showToast('Downloaded HTML Resume!');
+        }
+
+        function downloadResumeTXT() {
+            const txtContent = `SHAKTHIKUMAR S
+Data Engineer / Application Engineer (2 Years Experience)
+Chennai, Tamil Nadu, India | shakthikumar0708@gmail.com | +91 8220091287
+
+PROFESSIONAL SUMMARY
+--------------------
+Data Engineer & Integration Consultant with ~2 years of experience building, optimizing, and debugging large-scale ETL pipelines, schema mappings, and validation workflows on o9 Solutions (o9 INT 3.0), PySpark, SQL, Databricks, AWS S3, and SSIS for global retail and supply chain planning projects.
+
+PROFESSIONAL EXPERIENCE
+-----------------------
+Application Engineer / Data Engineer (Integration Consultant)
+Radiant Global Technology (RGT), Chennai | July 2026 – Present
+* Skechers — Custom Pipeline Building & Testing: Built custom ETL data pipelines on o9 INT 3.0 / PySpark tailored to project requirements. Performed end-to-end testing, schema validation, row-count audit verification, and edge-case debugging before production deployment.
+* CVI — Micro Works, Batch Monitoring & Pipeline Build: Executed micro works, iterative enhancements, and configuration updates across existing o9 workflows. Handled daily batch monitoring, failure triage, and pipeline build tasks to keep scheduled data runs healthy.
+* PMI — EKG, Pipeline Build & Custom Code/Logic Build: Worked on EKG (Enterprise Knowledge Graph) schema and error-tracking workflows (in_error_info, odm_error_info, lsu_error_info & batch summary pipelines). Built end-to-end data pipelines and developed custom PySpark/Python code and business logic (transformations, validation rules, error consolidation, and automated reporting).
+
+TECHNICAL SKILLS
+----------------
+Python, PySpark, SQL, SSIS (COZYROC SSIS+), o9 INT 3.0, Databricks, Delta Lake, AWS S3, Pandas, Django, HTML/CSS/JS, 7-Zip, PowerShell.
+
+KEY PROJECTS
+------------
+* Enterprise o9 Retail & Supply Chain ETL (Skechers, CVI, PMI): End-to-end integration pipelines, validation gates, and batch audit logging on o9 INT 3.0.
+* RetailOS: Multi-tenant POS & billing web app with offline sync and barcode scanning.
+* End-to-End S&OP Demand Forecasting Lakehouse: PySpark, SQL, and Delta Lake blueprint with YAML configs, Delta MERGE, quarantine logging, and WMAPE/Bias metrics.
+* Coffee Shop Landing Page & Django To-Do App: Foundational responsive UI and full-stack CRUD web applications.
+
+EDUCATION
+---------
+B.E. in Computer Science Engineering — Sri Sairam Institute of Technology (2024)
+
+CERTIFICATIONS & TRAINING
+-------------------------
+* o9 Academy: Supply Chain Management, Demand Planning, Supply Planning, Technical Configuration, IBP.
+* Python Core & Full Stack Development — Greens Technology, Chennai.
+* SQL Certification — Simplilearn.
+* Azure Data Fundamentals — DP-900 Prep.
+`;
+            triggerFileDownload(txtContent, 'Shakthikumar_S_Data_Engineer_Resume.txt', 'text/plain');
+            showToast('Downloaded .TXT Resume!');
+        }
+
+        document.getElementById('resume-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'resume-modal') closeResumeModal();
+        });
+
+        // Initialize everything on window load
+        window.onload = () => {
+            initThreeJS();
+            animateThreeJS();
+            typeEffect();
+            initTiltCards();
+            initFilters();
+            initScrollReveal();
+        };
+    </script>
+</body>
+</html>
